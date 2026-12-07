@@ -1,6 +1,6 @@
 {
-  "name": "@smsunarto/bb-plugin-genui",
-  "version": "0.3.1",
+  "name": "bb-plugin-makosh-treadchat",
+  "version": "0.5.0",
   "description": "BB plugin: agents answer with charts, diagrams, maps, plans and forms rendered inline in the chat.",
   "keywords": [
     "bb-plugin",
@@ -34,7 +34,7 @@
     "bbPluginSdk": ">=0.6.132"
   },
   "bb": {
-    "name": "Generative UI",
+    "name": "Makosh TreadChat",
     "description": "Lets agents answer with interactive UI rendered inline in chat.",
     "branding": {
       "icon": "./assets/icon.svg",

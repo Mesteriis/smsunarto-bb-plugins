@@ -1,7 +1,7 @@
 // bb-plugin-genui frontend. Agents write ```ui and ```app blocks in their
 // replies. BB hands those fences to SlotFence through the code-fence renderer slot.
 // The `::ui{id="…"}` directive keeps UIs stored by the show_ui pilot rendering.
-// The Gen-UI Gallery page renders the example specs in gallery/.
+// The TreadChat Gallery page renders the example specs in gallery/.
 //
 // Compiled by `bb plugin build` into dist/app.js + dist/app.css. React and
 // @get-bb/plugin-sdk/app are provided by the BB app at load time (never
@@ -15,5 +15,5 @@ import { UiDirective } from "./ui/UiDirective";
 export default definePluginApp((app) => {
   app.slots.experimental_codeFenceRenderer({ id: "genui", languages: FENCE_LANGUAGES, component: SlotFence });
   app.slots.messageDirective({ id: "ui", component: UiDirective });
-  app.slots.navPanel({ id: "gallery", title: "Gen-UI Gallery", icon: "genui/plugin", path: "gallery", component: GalleryPanel });
+  app.slots.navPanel({ id: "gallery", title: "TreadChat Gallery", icon: "makosh-treadchat/plugin", path: "gallery", component: GalleryPanel });
 });

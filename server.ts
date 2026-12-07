@@ -11,7 +11,7 @@ import { instructionFiles } from "@bb-plugins/instructions";
 // - loads the files specs reference with Load(path) and Snippet(path), and
 //   the images Image(path) shows,
 // - renders replies as plain markdown for clients that don't run the UI
-//   (`bb genui render`, the `render_markdown` RPC),
+//   (`bb treadchat render`, the `render_markdown` RPC),
 // - serves UIs stored by the retired show_ui pilot tool,
 // - does the plugin's only web lookups (web/lookups.ts), behind the
 //   `webLookups` setting: photo search, geocoding, map tiles, https images,
@@ -376,7 +376,7 @@ export default async function plugin(bb: BbPluginApi) {
     // Only sessions whose replies a person reads in chat: not threads another
     // agent spawned (their reply goes back to that agent) and not threads a
     // plugin runs (workflows, automations), except the user's side chats and
-    // the subthreads `bb genui ask` opens to try a prompt.
+    // the subthreads `bb treadchat ask` opens to try a prompt.
     const forPerson =
       context.pluginMetadata.audience === "person" ||
       (context.thread.parentThreadId === null &&
@@ -465,14 +465,14 @@ export default async function plugin(bb: BbPluginApi) {
 
   bb.cli.register(
     defineCli({
-      name: "genui",
+      name: "treadchat",
       summary: "Read replies that contain inline UI as plain markdown",
       commands: {
         ask: cliCommand({
           summary:
             "Try a prompt in a subthread of this thread whose agent gets the inline UI instructions",
           description:
-            "The subthread is deleted with this thread. Wait for it with `bb thread wait <id>` and read it with `bb genui render <id>` or in BB.",
+            "The subthread is deleted with this thread. Wait for it with `bb thread wait <id>` and read it with `bb treadchat render <id>` or in BB.",
           options: {
             model: { type: "string", description: "Model ID; omitted, the project's default" },
             provider: {
@@ -521,7 +521,7 @@ export default async function plugin(bb: BbPluginApi) {
             if (threadId === undefined) {
               throw new PluginCliError("no thread to render", {
                 code: "thread_required",
-                hint: "Pass a thread ID: bb genui render thr_…",
+                hint: "Pass a thread ID: bb treadchat render thr_…",
               });
             }
             const { output } = await bb.sdk.threads.output({ threadId });

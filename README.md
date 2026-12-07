@@ -1,4 +1,13 @@
-# Local GenUI fork
+# Makosh TreadChat
+
+Makosh TreadChat is the Mesteriis marketplace build of Generative UI (GenUI):
+plugin id `makosh-treadchat`, directory `plugins/treadchat`, CLI `bb treadchat`.
+It replaced the earlier Makosh TreadChat thread-workspace plugin, which was
+removed. The upstream authors, Apache-2.0 license and notices below are kept;
+the in-app API (`genui.answer`, `genui.openLink`, `genui.reducedMotion`) keeps
+its upstream name. See `LOCAL_FORK.md` for provenance.
+
+## Upstream fork notes
 
 This package is maintained in `smsunarto/bb-plugins`. It imports
 [ComicBit/bb-plugin-genui](https://github.com/ComicBit/bb-plugin-genui) version
@@ -14,11 +23,11 @@ integration files retain the repository error levels. Formatter baselines retain
 upstream layout and exact prompt text; newly authored code uses the repository format.
 
 Install this copy from the repository root with
-`bb plugin install ./plugins/genui`. The plugin keeps the `genui` identity.
+`bb plugin install ./plugins/treadchat`. The plugin id is `makosh-treadchat`.
 To switch an existing Git-sourced installation, first save its settings with
-`bb plugin config genui --json`: BB requires removing that installation before
+`bb plugin config makosh-treadchat --json`: BB requires removing that installation before
 installing the local path, and removal deletes its settings. Restore the saved
-values with `bb plugin config genui set <key> <value>` after installation.
+values with `bb plugin config makosh-treadchat set <key> <value>` after installation.
 
 ---
 
@@ -60,7 +69,7 @@ BB shows a card with a plan switch, a seat slider and a live total. Moving the s
 
 ## What you get
 
-- **88 components in 11 groups**, from cards, tables and charts to maps, kanban boards, Gantt roadmaps, quizzes, real 3D scenes, GPU shaders and sandboxed mini-apps. Browse all of them, with 180+ examples, on the **Gen-UI Gallery** page in BB's sidebar.
+- **88 components in 11 groups**, from cards, tables and charts to maps, kanban boards, Gantt roadmaps, quizzes, real 3D scenes, GPU shaders and sandboxed mini-apps. Browse all of them, with 180+ examples, on the **TreadChat Gallery** page in BB's sidebar.
 - **Interactive without extra model calls.** Sliders, toggles, editable tables and filters re-evaluate the UI in the page. Buttons, forms and plan approvals put your answers in your message, however many questions a reply asks; nothing is sent until you send it.
 - **Files instead of retyped numbers.** The agent saves what a tool printed and the component reads it: test reports (vitest, jest, JUnit), logs, ESLint / `tsc` / SARIF findings, coverage (lcov, istanbul, coverage.py, Go), `npm outdated` and `npm audit`, CI runs, HAR files, hyperfine benchmarks. Code is shown from the file, at the lines asked for. Tables, charts and metrics say where their numbers came from: the file they loaded, or the `source:` the agent gave.
 - **Your BB project, read live.** `Changes()`, `Commits()`, `PullRequest()`, `Threads()` and `Environments()` show the thread's diff, its branch, its pull request, its workers and your worktrees, straight from BB. `PullRequest(["owner/repo#123", …])` shows any pull requests an answer names, across repositories.
@@ -127,7 +136,7 @@ Requires BB 0.45 or later. Agent sessions started after the install pick up the 
 To try it, ask an agent something with a shape: _"Compare Postgres, SQLite and DuckDB for a local analytics tool"_, _"Plan a two-day trip to Lisbon"_, _"Run the tests and show me what failed"_. Or let the plugin open a subthread for you:
 
 ```sh
-bb genui ask "Plan a two-day trip to Lisbon"
+bb treadchat ask "Plan a two-day trip to Lisbon"
 ```
 
 ## What it costs, and what it touches
@@ -136,7 +145,7 @@ bb genui ask "Plan a two-day trip to Lisbon"
 - **Web lookups**, on by default and controlled by the plugin's _Web lookups_ setting. They run on the BB server, never in the page: photo search on Wikimedia Commons (ImageSearch), the lead photo of a Wikipedia article a Map place names (en.wikipedia.org and Commons), place names to coordinates with Photon (Map), map tiles from OpenStreetMap, and https images a UI shows, fetched through a proxy that refuses private addresses. Each service sees your IP address and what is looked up (the search words, the article titles, the place names, the map area), never the rest of the thread. With the setting off, nothing is fetched and the components say so.
 - **Files.** Components read only the thread's workspace, its thread storage and `/tmp`.
 - **Size and GPU.** The 3D components bundle three.js, so the plugin's page code is about 1.6 MB (0.9 MB without them). A Scene or Shader holds a WebGL context only while it is near the screen, at most six at once; the others show their last frame as an image.
-- **Elsewhere.** `bb genui render` prints a thread's last reply with every UI turned into plain markdown, for the terminal or for tools that read BB's SDK. In BB, _Copy as markdown_ beside a block's _Source_ toggle copies the same text, with the values you changed.
+- **Elsewhere.** `bb treadchat render` prints a thread's last reply with every UI turned into plain markdown, for the terminal or for tools that read BB's SDK. In BB, _Copy as markdown_ beside a block's _Source_ toggle copies the same text, with the values you changed.
 
 ## How it fits into BB
 
